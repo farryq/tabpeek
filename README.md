@@ -4,12 +4,17 @@
 
 **Peek inside any CSV, Parquet, SQLite, or JSONL file in your terminal in 1 second — no imports, no notebooks, no SQL boilerplate.**
 
+[![CI](https://github.com/farryq/tabpeek/actions/workflows/ci.yml/badge.svg)](https://github.com/farryq/tabpeek/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python >= 3.11](https://img.shields.io/badge/Python-%3E%3D3.11-3776AB?logo=python&logoColor=white)](https://python.org)
 [![Powered by DuckDB](https://img.shields.io/badge/Engine-Embedded%20DuckDB-FFF000?logo=duckdb&logoColor=black)](https://duckdb.org)
 [![100% Local](https://img.shields.io/badge/Privacy-100%25%20Local%20%C2%B7%20Zero%20Cloud-16a34a)](#why-tabpeek)
 
 [English](README.md) · [简体中文](README_CN.md) · [Quick Start](#quick-start-30-seconds) · [PR Data Diff](#pr-data-diff-tabpeek-diff) · [Instant SQL](#instant-sql--export)
+
+<br/>
+
+<img src="assets/demo-peek-diff.svg" alt="tabpeek peek and diff terminal demo" width="840"/>
 
 </div>
 

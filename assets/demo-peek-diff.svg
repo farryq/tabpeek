@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="10" width="852" height="396" rx="14" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="14" y="10" width="852" height="36" rx="14" fill="#1e293b"/>
+  <rect x="14" y="34" width="852" height="12" fill="#1e293b"/>
+  <circle cx="38" cy="28" r="6" fill="#ef4444"/>
+  <circle cx="58" cy="28" r="6" fill="#f59e0b"/>
+  <circle cx="78" cy="28" r="6" fill="#22c55e"/>
+  <text x="440" y="32" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">tabpeek peek events_v2.csv &amp;&amp; tabpeek diff v1.parquet v2.parquet --md</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+    <text x="36" y="72" fill="#38bdf8">$ tabpeek peek events_v2.parquet</text>
+    <text x="36" y="96" fill="#e2e8f0" font-weight="700">events_v2.parquet  ·  PARQUET  ·  9 rows × 5 cols  ·  1.4 KB</text>
+
+    <rect x="36" y="112" width="808" height="26" rx="4" fill="#1e293b"/>
+    <text x="48" y="130" fill="#94a3b8" font-weight="700">Column</text>
+    <text x="176" y="130" fill="#94a3b8" font-weight="700">Type</text>
+    <text x="276" y="130" fill="#94a3b8" font-weight="700">Null %</text>
+    <text x="366" y="130" fill="#94a3b8" font-weight="700">Unique</text>
+    <text x="446" y="130" fill="#94a3b8" font-weight="700">Mean / Top</text>
+    <text x="686" y="130" fill="#94a3b8" font-weight="700">Distribution</text>
+
+    <text x="48" y="158" fill="#f8fafc" font-weight="700">user_id</text>
+    <text x="176" y="158" fill="#38bdf8">BIGINT</text>
+    <text x="276" y="158" fill="#e2e8f0">0.0%</text>
+    <text x="366" y="158" fill="#e2e8f0">9</text>
+    <text x="446" y="158" fill="#e2e8f0">mean=5.0</text>
+    <text x="686" y="158" fill="#4ade80">▄▄▄▄▄▄▄█</text>
+
+    <text x="48" y="182" fill="#f8fafc" font-weight="700">latency_ms</text>
+    <text x="176" y="182" fill="#38bdf8">BIGINT</text>
+    <text x="276" y="182" fill="#f87171" font-weight="700">11.1%</text>
+    <text x="366" y="182" fill="#e2e8f0">8</text>
+    <text x="446" y="182" fill="#e2e8f0">mean=22.25</text>
+    <text x="686" y="182" fill="#4ade80">█▂▂   ▂▂</text>
+
+    <text x="48" y="206" fill="#f8fafc" font-weight="700">revenue_usd</text>
+    <text x="176" y="206" fill="#38bdf8">DOUBLE</text>
+    <text x="276" y="206" fill="#e2e8f0">0.0%</text>
+    <text x="366" y="206" fill="#e2e8f0">3</text>
+    <text x="446" y="206" fill="#e2e8f0">mean=52.22</text>
+    <text x="686" y="206" fill="#4ade80">██     █</text>
+
+    <text x="48" y="230" fill="#f8fafc" font-weight="700">region</text>
+    <text x="176" y="230" fill="#38bdf8">VARCHAR</text>
+    <text x="276" y="230" fill="#e2e8f0">0.0%</text>
+    <text x="366" y="230" fill="#e2e8f0">3</text>
+    <text x="446" y="230" fill="#e2e8f0">us (5), apac (2)</text>
+    <text x="686" y="230" fill="#64748b">-</text>
+
+    <line x1="36" y1="252" x2="844" y2="252" stroke="#334155"/>
+    <text x="36" y="280" fill="#38bdf8">$ tabpeek diff events_v1.parquet events_v2.parquet</text>
+    <text x="36" y="306" fill="#fbbf24" font-weight="700">Schema: +1 added (region) · -1 removed (legacy_col) · +1 row</text>
+    <text x="36" y="334" fill="#f87171">• latency_ms   [drift]   nulls: 0.0% → 11.1%   mean: 27.5 → 22.25</text>
+    <text x="36" y="358" fill="#4ade80">• revenue_usd  [drift]   nulls: 0.0% → 0.0%    mean: 35.6 → 52.22</text>
+    <text x="36" y="382" fill="#94a3b8">Tip: pass --md to paste directly into your GitHub Pull Request.</text>
+  </g>
+</svg>

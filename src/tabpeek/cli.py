@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import tempfile
+from dataclasses import asdict
 from pathlib import Path
 
 import typer
@@ -86,9 +88,13 @@ def peek(
     file: Path = typer.Argument(..., help="Path to CSV, TSV, Parquet, SQLite, or JSONL file"),
     table: str | None = typer.Option(None, "--table", "-t", help="SQLite table name (defaults to first table)"),
     rows: int = typer.Option(5, "--rows", "-n", help="Number of sample rows to display"),
+    as_json: bool = typer.Option(False, "--json", help="Output profile as JSON for scripts & AI agents"),
 ) -> None:
     """Instant schema, null-rate, sparkline distribution, and sample preview."""
     prof = profile_table(file, table=table, sample_limit=max(1, rows))
+    if as_json:
+        typer.echo(json.dumps(asdict(prof), indent=2, default=str))
+        return
     _render_profile(prof, show_rows=rows)
 
 
@@ -119,9 +125,13 @@ def diff(
     new_file: Path = typer.Argument(..., help="Updated data file"),
     table: str | None = typer.Option(None, "--table", "-t", help="SQLite table name"),
     md: bool = typer.Option(False, "--md", help="Output Markdown summary ready to paste into a PR"),
+    as_json: bool = typer.Option(False, "--json", help="Output diff as JSON"),
 ) -> None:
     """Compare two data files for schema changes, row deltas, and distribution drift."""
     d = diff_tables(old_file, new_file, table=table)
+    if as_json:
+        typer.echo(json.dumps(asdict(d), indent=2, default=str))
+        return
     if md:
         console.print(render_diff_markdown(d))
         return

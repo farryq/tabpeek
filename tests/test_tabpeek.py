@@ -105,3 +105,9 @@ def test_cli_peek_sql_diff_and_demo(tmp_path: Path):
     r_demo = runner.invoke(app, ["demo"])
     assert r_demo.exit_code == 0
     assert "Data Diff Summary" in r_demo.stdout
+
+    r_json = runner.invoke(app, ["peek", str(csv_p), "--json"])
+    assert r_json.exit_code == 0
+    parsed = json.loads(r_json.stdout)
+    assert parsed["row_count"] == 2
+    assert parsed["col_count"] == 2
