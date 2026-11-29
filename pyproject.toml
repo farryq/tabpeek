@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tabpeek"
+version = "0.1.0"
+description = "Peek inside any CSV, Parquet, SQLite, or JSONL file in your terminal in 1 second — no imports, no notebooks, no SQL boilerplate."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "tabpeek contributors" }]
+keywords = [
+  "cli",
+  "duckdb",
+  "parquet",
+  "csv",
+  "sqlite",
+  "jsonl",
+  "data-engineering",
+  "terminal",
+  "diff",
+  "profiler",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "duckdb>=1.1.0",
+  "rich>=13.7.0",
+  "typer>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "ruff>=0.6.0",
+]
+
+[project.scripts]
+tabpeek = "tabpeek.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/farryq/tabpeek"
+Repository = "https://github.com/farryq/tabpeek"
+Issues = "https://github.com/farryq/tabpeek/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tabpeek"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]
