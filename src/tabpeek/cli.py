@@ -13,6 +13,7 @@ from rich.table import Table
 from . import __version__
 from .diff import diff_tables, render_diff_markdown
 from .engine import TableProfile, profile_table, run_sql_query
+from .report import render_profile_html, render_schema_json, render_schema_sql
 
 app = typer.Typer(
     name="tabpeek",
@@ -89,13 +90,45 @@ def peek(
     table: str | None = typer.Option(None, "--table", "-t", help="SQLite table name (defaults to first table)"),
     rows: int = typer.Option(5, "--rows", "-n", help="Number of sample rows to display"),
     as_json: bool = typer.Option(False, "--json", help="Output profile as JSON for scripts & AI agents"),
+    html_out: Path | None = typer.Option(None, "--html", help="Export standalone dark-mode HTML profile report"),
 ) -> None:
     """Instant schema, null-rate, sparkline distribution, and sample preview."""
     prof = profile_table(file, table=table, sample_limit=max(1, rows))
+    if html_out:
+        html_out.parent.mkdir(parents=True, exist_ok=True)
+        html_out.write_text(render_profile_html(prof), encoding="utf-8")
+        console.print(f"[green]✓[/green] HTML profile report written to [bold]{html_out}[/bold]")
+        return
     if as_json:
         typer.echo(json.dumps(asdict(prof), indent=2, default=str))
         return
     _render_profile(prof, show_rows=rows)
+
+
+@app.command()
+def schema(
+    file: Path = typer.Argument(..., help="Path to CSV, TSV, Parquet, SQLite, or JSONL file"),
+    fmt: str = typer.Option("sql", "--format", "-f", help="Schema output format: sql | json"),
+    table: str | None = typer.Option(None, "--table", "-t", help="SQLite or SQL output table name"),
+    out: Path | None = typer.Option(None, "--out", "-o", help="Write schema to file"),
+) -> None:
+    """Infer and export SQL CREATE TABLE DDL or JSON Schema from any tabular file."""
+    prof = profile_table(file, table=table, sample_limit=1)
+    fmt_low = fmt.strip().lower()
+    if fmt_low == "json":
+        text = json.dumps(render_schema_json(prof), indent=2) + "\n"
+    elif fmt_low == "sql":
+        text = render_schema_sql(prof, table_name=table or file.stem)
+    else:
+        console.print(f"[red]Unsupported schema format:[/red] {fmt} (use sql or json)")
+        raise typer.Exit(code=1)
+
+    if out:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
+        console.print(f"[green]✓[/green] Schema written to [bold]{out}[/bold]")
+    else:
+        typer.echo(text, nl=False)
 
 
 @app.command()

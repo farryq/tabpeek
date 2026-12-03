@@ -111,3 +111,19 @@ def test_cli_peek_sql_diff_and_demo(tmp_path: Path):
     parsed = json.loads(r_json.stdout)
     assert parsed["row_count"] == 2
     assert parsed["col_count"] == 2
+
+    html_out = tmp_path / "profile.html"
+    r_html = runner.invoke(app, ["peek", str(csv_p), "--html", str(html_out)])
+    assert r_html.exit_code == 0
+    assert html_out.exists()
+    assert "tabpeek Data Profile" in html_out.read_text(encoding="utf-8")
+
+    r_sql_schema = runner.invoke(app, ["schema", str(csv_p), "--format", "sql"])
+    assert r_sql_schema.exit_code == 0
+    assert "CREATE TABLE IF NOT EXISTS sample" in r_sql_schema.stdout
+
+    r_json_schema = runner.invoke(app, ["schema", str(csv_p), "--format", "json"])
+    assert r_json_schema.exit_code == 0
+    jschema = json.loads(r_json_schema.stdout)
+    assert jschema["type"] == "object"
+    assert "a" in jschema["properties"] and "b" in jschema["properties"]
