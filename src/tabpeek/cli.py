@@ -11,6 +11,7 @@ from rich.panel import Panel
 from rich.table import Table
 
 from . import __version__
+from .check import evaluate_quality
 from .diff import diff_tables, render_diff_markdown
 from .engine import TableProfile, profile_table, run_sql_query
 from .report import render_profile_html, render_schema_json, render_schema_sql
@@ -218,6 +219,36 @@ def demo() -> None:
         )
         _render_profile(profile_table(new_csv), show_rows=4)
         console.print(render_diff_markdown(diff_tables(old_csv, new_csv)))
+
+
+@app.command()
+def check(
+    file: Path = typer.Argument(..., help="Data file to validate against CI quality rules"),
+    table: str | None = typer.Option(None, "--table", "-t", help="SQLite table name"),
+    max_null_pct: float | None = typer.Option(None, "--max-null-pct", help="Fail if any column exceeds this null %"),
+    min_rows: int | None = typer.Option(None, "--min-rows", help="Fail if row count is below this threshold"),
+    require_col: str | None = typer.Option(None, "--require-col", help="Comma-separated required column names"),
+    as_json: bool = typer.Option(False, "--json", help="Output quality gate result as JSON"),
+) -> None:
+    """Run a 1-second data-quality CI gate (null rates, min rows, required columns)."""
+    prof = profile_table(file, table=table, sample_limit=1)
+    req_cols = [c.strip() for c in require_col.split(",") if c.strip()] if require_col else None
+    rep = evaluate_quality(
+        prof,
+        max_null_pct=max_null_pct,
+        min_rows=min_rows,
+        required_columns=req_cols,
+    )
+    if as_json:
+        typer.echo(json.dumps(asdict(rep), indent=2))
+    elif rep.passed:
+        console.print(f"[green]✓ PASS[/green] {rep.path} ({rep.row_count:,} rows × {rep.col_count} cols)")
+    else:
+        console.print(f"[red]✗ FAIL[/red] {rep.path} ({len(rep.failures)} violation(s))")
+        for msg in rep.failures:
+            console.print(f"  - {msg}")
+    if not rep.passed:
+        raise typer.Exit(code=1)
 
 
 @app.command()
