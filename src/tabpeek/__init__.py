@@ -20,4 +20,4 @@ __all__ = [
     "render_schema_sql",
     "run_sql_query",
 ]
-__version__ = "0.3.0"
+__version__ = "0.4.0"

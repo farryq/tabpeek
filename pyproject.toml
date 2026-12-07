@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tabpeek"
-version = "0.3.0"
+version = "0.4.0"
 description = "Peek inside any CSV, Parquet, SQLite, or JSONL file in your terminal in 1 second — no imports, no notebooks, no SQL boilerplate."
 readme = "README.md"
 license = { text = "MIT" }
